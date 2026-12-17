@@ -106,6 +106,13 @@ public partial class DownloadsPage : UserControl
         Persist();
     }
 
+    private void SaveConfig_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not LocalBuild build) return;
+        Persist();
+        MessageBox.Show($"Launch configuration saved for {build.Name}.", "Volirize", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
     private void FavouriteBuild_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.Tag is not LocalBuild build) return;
