@@ -1,8 +1,92 @@
-<UserControl x:Class="VolirizeMP.Launcher.Pages.DownloadsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
- <ScrollViewer Margin="12"><StackPanel>
-  <TextBlock Text="GET STARTED" Foreground="#A7AEC2" FontSize="11" FontWeight="Bold"/><TextBlock Text="Downloads" FontSize="29" FontWeight="Bold" Margin="0,5,0,5"/><TextBlock Text="Your launcher downloads will appear here." Foreground="#B7BDCC" Margin="0,0,0,22"/>
-  <Border Background="#C0181E2D" BorderBrush="#55434B63" BorderThickness="1" CornerRadius="18" Padding="24">
-   <StackPanel><TextBlock Text="VOLIRIZEMP CLIENT" FontSize="19" FontWeight="Bold"/><TextBlock Text="The client download link has not been configured yet." Foreground="#B7BDCC" Margin="0,8,0,0"/><TextBlock Text="Add your download URL when your build is ready." Foreground="#929AAF" FontSize="11" Margin="0,6,0,0"/></StackPanel>
+<UserControl x:Class="VolirizeMP.Launcher.Pages.DownloadsPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style x:Key="Field" TargetType="TextBox">
+   <Setter Property="Background" Value="#0D1727"/><Setter Property="Foreground" Value="#F2F6FC"/>
+   <Setter Property="BorderBrush" Value="#2A3B55"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="12,10"/><Setter Property="FontSize" Value="13"/>
+   <Setter Property="CaretBrush" Value="White"/>
+  </Style>
+  <Style x:Key="ActionButton" TargetType="Button">
+   <Setter Property="Background" Value="#167FE5"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="15,10"/>
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+  </Style>
+ </UserControl.Resources>
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid Margin="8,8,8,20">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel>
+    <TextBlock Text="YOUR FORTNITE LIBRARY" Foreground="#6D9CCF" FontSize="10" FontWeight="Bold" CharacterSpacing="150"/>
+    <TextBlock Text="My Builds" FontSize="30" FontWeight="ExtraBold" Margin="0,5,0,4"/>
+    <TextBlock Text="Manage locally installed Fortnite versions. Volirize won't download or modify game files." Foreground="#91A0B6" FontSize="12"/>
+   </StackPanel>
+   <Button Grid.Column="1" Content="+  ADD LOCAL BUILD" Style="{StaticResource ActionButton}" VerticalAlignment="Center" Click="AddBuild_Click"/>
+  </Grid>
+  <Border Grid.Row="1" Background="#111D2E" BorderBrush="#263A55" BorderThickness="1" CornerRadius="12" Padding="16" Margin="8,0,8,16">
+   <StackPanel>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="BUILD NAME" Foreground="#71839D" FontSize="9" FontWeight="Bold"/><TextBox x:Name="BuildNameBox" Style="{StaticResource Field}" Text="Fortnite OG" Margin="0,7,10,0"/></StackPanel>
+     <StackPanel Grid.Column="1"><TextBlock Text="SEASON / ERA" Foreground="#71839D" FontSize="9" FontWeight="Bold"/><TextBox x:Name="SeasonBox" Style="{StaticResource Field}" Text="Chapter 1" Margin="0,7,10,0"/></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="VERSION (OPTIONAL)" Foreground="#71839D" FontSize="9" FontWeight="Bold"/><TextBox x:Name="VersionBox" Style="{StaticResource Field}" Margin="0,7,0,0"/></StackPanel>
+    </Grid>
+    <TextBlock Text="INSTALL FOLDER" Foreground="#71839D" FontSize="9" FontWeight="Bold" Margin="0,14,0,0"/>
+    <Grid Margin="0,7,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="InstallPathBox" Style="{StaticResource Field}" IsReadOnly="True" Text="Choose the folder containing FortniteGame…"/>
+     <Button Grid.Column="1" Content="BROWSE" Style="{StaticResource ActionButton}" Margin="8,0,0,0" Click="BrowseFolder_Click"/>
+    </Grid>
+    <TextBlock Text="OPTIONAL LAUNCH ARGUMENTS" Foreground="#71839D" FontSize="9" FontWeight="Bold" Margin="0,12,0,0"/>
+    <TextBox x:Name="ArgumentsBox" Style="{StaticResource Field}" Margin="0,7,0,0"/>
+    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+     <Button Content="SAVE BUILD" Style="{StaticResource ActionButton}" Click="SaveBuild_Click"/>
+     <Button Content="CANCEL" Background="#26364C" Foreground="#D5DEEA" BorderThickness="0" Padding="14,10" FontWeight="Bold" Click="CancelAdd_Click"/>
+     <TextBlock x:Name="FormStatus" Foreground="#A9B8CC" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="11"/>
+    </StackPanel>
+   </StackPanel>
   </Border>
- </StackPanel></ScrollViewer>
+  <Grid Grid.Row="2" Margin="8,0,8,0">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid Margin="0,0,0,12">
+    <TextBlock Text="INSTALLED BUILDS" Foreground="#9DADC3" FontSize="11" FontWeight="Bold" CharacterSpacing="120"/>
+    <TextBlock x:Name="BuildCountText" Text="0 BUILDS" Foreground="#6F829D" FontSize="10" HorizontalAlignment="Right"/>
+   </Grid>
+   <Grid Grid.Row="1">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <ItemsControl x:Name="BuildsList">
+      <ItemsControl.ItemTemplate>
+       <DataTemplate>
+        <Border Background="#111B2A" BorderBrush="#26364D" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,10">
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+           <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#F4F7FC"/>
+            <TextBlock Text="{Binding FavouriteLabel}" Foreground="#F3C65B" FontSize="12" Margin="8,2,0,0"/>
+           </StackPanel>
+           <TextBlock Text="{Binding DisplayVersion}" Foreground="#8CB7E8" FontSize="11" Margin="0,4,0,0"/>
+           <TextBlock Text="{Binding InstallPath}" Foreground="#73849B" FontSize="10" Margin="0,5,0,0"/>
+           <TextBlock Text="{Binding VerificationStatus}" Foreground="#AAB8CA" FontSize="10" Margin="0,5,0,0"/>
+           <TextBlock Text="{Binding LastPlayedLabel}" Foreground="#687B95" FontSize="10" Margin="0,3,0,0"/>
+          </StackPanel>
+          <WrapPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+           <Button Content="VERIFY" Tag="{Binding}" Click="VerifyBuild_Click" Background="#263A55" Foreground="#E6EEF9" BorderThickness="0" Padding="12,9" Margin="4"/>
+           <Button Content="FAVOURITE" Tag="{Binding}" Click="FavouriteBuild_Click" Background="#263A55" Foreground="#E6EEF9" BorderThickness="0" Padding="12,9" Margin="4"/>
+           <Button Content="LAUNCH" Tag="{Binding}" Click="LaunchBuild_Click" Background="#167FE5" Foreground="White" BorderThickness="0" Padding="14,9" FontWeight="Bold" Margin="4"/>
+           <Button Content="REMOVE" Tag="{Binding}" Click="RemoveBuild_Click" Background="#402631" Foreground="#F0B7C2" BorderThickness="0" Padding="12,9" Margin="4"/>
+          </WrapPanel>
+         </Grid>
+        </Border>
+       </DataTemplate>
+      </ItemsControl.ItemTemplate>
+     </ItemsControl>
+    </ScrollViewer>
+    <TextBlock x:Name="EmptyState" Text="No builds added yet. Choose ADD LOCAL BUILD to register an existing Fortnite installation." Foreground="#73849B" FontSize="13" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" MaxWidth="440"/>
+   </Grid>
+  </Grid>
+ </Grid>
 </UserControl>
